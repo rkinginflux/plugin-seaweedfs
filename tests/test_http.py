@@ -83,7 +83,8 @@ class HttpTests(unittest.TestCase):
                             '-keyout', str(key), '-out', str(cert), '-days', '1',
                             '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost'],
                            check=True, capture_output=True)
-            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+            context.minimum_version = ssl.TLSVersion.TLSv1_2
             context.load_cert_chain(cert, key)
             server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
             server.paths, server.slow_headers, server.slow_body = [], False, False
